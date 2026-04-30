@@ -1,0 +1,40 @@
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: rgba(0, 0, 0, 0.75) !important;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 40px;
+}
+
+.menu {
+  flex: 1;
+  background: transparent;
+  border: none;
+}
+
+.menu :global(.ant-menu-item) {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.menu :global(.ant-menu-item-selected) {
+  color: #fff !important;
+}
+
+.userInfo {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.content {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+}

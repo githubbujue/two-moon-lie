@@ -1,0 +1,47 @@
+// Prisma Schema for 梅花易数 AI 占卜系统
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// 用户表
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique @db.VarChar(50)
+  email        String?   @unique @db.VarChar(100)
+  passwordHash String    @map("password_hash")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  // 关联占卜记录
+  divinationRecords DivinationRecord[]
+
+  @@map("users")
+}
+
+// 占卜记录表
+model DivinationRecord {
+  id             Int       @id @default(autoincrement())
+  userId         Int       @map("user_id")
+  method         String    @db.VarChar(20)      // 占卜方法: meihua, liuyao, bazi 等
+  inputData      Json      @map("input_data")   // 输入数据 JSON
+  resultData     Json      @map("result_data")  // 结果数据 JSON
+  interpretation String?   @db.Text             // AI 解读文本
+  conversations  Json?                          // 对话历史 JSON 数组
+  question       String?   @db.VarChar(500)     // 用户所求之事
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  // 关联用户
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([method])
+  @@index([createdAt])
+  @@map("divination_records")
+}

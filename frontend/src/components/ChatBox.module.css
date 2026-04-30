@@ -1,0 +1,64 @@
+.container {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fafafa;
+}
+
+.messages {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 24px;
+}
+
+.message {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.user {
+  flex-direction: row-reverse;
+}
+
+.content {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.user .content {
+  background: #1890ff;
+  color: #fff;
+}
+
+.assistant .content {
+  background: #fff;
+  color: #333;
+}
+
+.userAvatar {
+  background: #1890ff;
+}
+
+.aiAvatar {
+  background: #722ed1;
+}
+
+.inputArea {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.inputArea textarea {
+  flex: 1;
+}

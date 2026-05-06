@@ -55,11 +55,11 @@ export default function History() {
       const res = await getHistory(page, pageSize);
       if (res.code === 200) {
         setRecords(res.data.records);
-        setPagination(prev => ({
-          ...prev,
+        setPagination({
           current: res.data.pagination?.page || page,
+          pageSize: res.data.pagination?.pageSize || pageSize,
           total: res.data.pagination?.total || 0,
-        }));
+        });
       }
     } finally {
       setLoading(false);
